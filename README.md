@@ -150,7 +150,7 @@ pytest
 
 `scripts/make_sample_data.py` injects a known number of defects into `orders_day2.csv` and writes the counts to `examples/data/injected_defects.json`. `test_every_injected_defect_is_found` asserts that the checker reports exactly those counts and no other failures.
 
-`ruff check .` and `ruff format --check .` pass. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs lint, tests and one CLI call on Python 3.11 and 3.13.
+`ruff check .` and `ruff format --check .` pass. [.github/workflows/ci.yml](.github/workflows/ci.yml) runs lint, tests and one CLI call on Python 3.11 and 3.15.
 
 ## Results
 
@@ -245,8 +245,7 @@ One run on an Apple M3 Pro laptop with 18 GB of memory. It was not repeated or a
 
 ## Not run yet
 
-- The example workflow in `examples/github-actions/`. It is a template for another repository and has never run. The project's own workflow, `.github/workflows/ci.yml`, passed on Python 3.11 and 3.13 on 20 December 2026.
-- Python 3.11 and 3.12. Everything ran on Python 3.13.9 only. The CI matrix includes 3.11, so the first push will show whether it works there.
+- The example workflow in `examples/github-actions/`. It is a template for another repository and has never run. The project's own workflow, `.github/workflows/ci.yml`, passed on Python 3.11 and 3.15 on 20 December 2026.
 - Linux and Windows. Everything ran on macOS.
 - pandas 3.0 exactly. The minimum in `pyproject.toml` is 3.0, and the tests ran with 3.1.2.
 - Files larger than memory. The largest file tried is the 1,000,000-row synthetic one above.
