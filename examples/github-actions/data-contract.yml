@@ -17,9 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      # The package is not on PyPI. Replace OWNER with the account that hosts the repository.
+      # The package is not on PyPI, so it is installed from GitHub.
       - name: Install data-contract-checker
-        run: pip install "git+https://github.com/OWNER/data-contract-checker.git"
+        run: pip install "git+https://github.com/Abdullah0332/data-contract-checker.git"
       - name: Check the file
         run: dcc check data/orders.csv --contract contracts/orders.yml --format json --output reports/orders.json
       - name: Upload the report

@@ -245,7 +245,7 @@ One run on an Apple M3 Pro laptop with 18 GB of memory. It was not repeated or a
 
 ## Not run yet
 
-- The GitHub Actions workflows. Both `.github/workflows/ci.yml` and the example in `examples/github-actions/` are written but have never run on GitHub, because the repository has not been pushed. The same commands pass locally. To run them: push the repository, and for the example replace `OWNER` in the install line.
+- The example workflow in `examples/github-actions/`. It is a template for another repository and has never run. The project's own workflow, `.github/workflows/ci.yml`, passed on Python 3.11 and 3.13 on 20 December 2026.
 - Python 3.11 and 3.12. Everything ran on Python 3.13.9 only. The CI matrix includes 3.11, so the first push will show whether it works there.
 - Linux and Windows. Everything ran on macOS.
 - pandas 3.0 exactly. The minimum in `pyproject.toml` is 3.0, and the tests ran with 3.1.2.
