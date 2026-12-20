@@ -1,0 +1,30 @@
+# Example: check a data file against its contract on every pull request that touches it.
+# Copy this file to .github/workflows/ in the repository that holds the data and the
+# contract, and change the two paths and the install line.
+name: Data contract
+
+on:
+  pull_request:
+    paths:
+      - "data/orders.csv"
+      - "contracts/orders.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # The package is not on PyPI. Replace OWNER with the account that hosts the repository.
+      - name: Install data-contract-checker
+        run: pip install "git+https://github.com/OWNER/data-contract-checker.git"
+      - name: Check the file
+        run: dcc check data/orders.csv --contract contracts/orders.yml --format json --output reports/orders.json
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-contract-report
+          path: reports/orders.json

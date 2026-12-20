@@ -1,0 +1,10 @@
+{
+  "duplicate_order_id": 4,
+  "null_customer_id": 3,
+  "negative_amount": 5,
+  "non_numeric_amount": 2,
+  "unknown_status": 6,
+  "lowercase_country": 3,
+  "malformed_created_at": 2,
+  "undeclared_column": 1
+}

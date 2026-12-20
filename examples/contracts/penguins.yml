@@ -1,0 +1,58 @@
+# Contract for the Palmer Penguins CSV (real public data, see scripts/download_penguins.py).
+# It asks for complete measurements, so the file is expected to fail where the source has gaps.
+name: penguins
+description: One row per penguin observed at Palmer Station, 2007 to 2009.
+
+# The source file writes missing values as NA.
+null_values: ["", "NA"]
+allow_extra_columns: false
+
+columns:
+  - name: species
+    type: string
+    nullable: false
+    allowed_values: [Adelie, Chinstrap, Gentoo]
+
+  - name: island
+    type: string
+    nullable: false
+    allowed_values: [Biscoe, Dream, Torgersen]
+
+  - name: bill_length_mm
+    type: float
+    nullable: false
+    min: 25
+    max: 65
+
+  - name: bill_depth_mm
+    type: float
+    nullable: false
+    min: 10
+    max: 25
+
+  - name: flipper_length_mm
+    type: integer
+    nullable: false
+    min: 150
+    max: 250
+
+  - name: body_mass_g
+    type: integer
+    nullable: false
+    min: 2000
+    max: 7000
+
+  # A missing sex is reported but does not fail the run.
+  - name: sex
+    type: string
+    nullable: false
+    allowed_values: [male, female]
+    severity: warn
+
+  - name: year
+    type: integer
+    nullable: false
+    allowed_values: [2007, 2008, 2009]
+
+row_count:
+  min: 300

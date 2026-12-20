@@ -1,0 +1,54 @@
+# Contract for the synthetic order export in examples/data/.
+name: orders
+description: One row per order, exported once a day.
+
+# Cells equal to one of these strings are read as null (CSV only).
+null_values: [""]
+allow_extra_columns: false
+
+columns:
+  - name: order_id
+    type: integer
+    nullable: false
+    unique: true
+
+  - name: customer_id
+    type: integer
+    nullable: false
+
+  - name: amount_eur
+    type: float
+    nullable: false
+    min: 0
+    max: 5000
+
+  - name: status
+    type: string
+    nullable: false
+    allowed_values: [placed, paid, shipped, cancelled, refunded]
+
+  - name: country
+    type: string
+    nullable: false
+    pattern: "[A-Z]{2}"
+
+  - name: created_at
+    type: datetime
+    nullable: false
+    min: 2026-01-01
+
+  - name: is_gift
+    type: boolean
+
+  - name: coupon_code
+    type: string
+
+row_count:
+  min: 1
+
+freshness:
+  column: created_at
+  max_age_hours: 24
+
+row_count_drift:
+  max_change_pct: 20
